@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>Add Caloris</h1>
+    Add caloris: <input type="number" value="" id="caloris" placeholder="enter number">
+    <button onclick="calculation()">add caloris</button>
+    <p id="calo"></p>
+    <p id="totalcaloris"></p>
+    <p id="display"></p>
+    <p id="msg"></p>
+    <p id="warn"></p>
+</body>
+
+<script>
+    const dailycalo=200;
+let attempt=0;
+let totalcaloris=0;
+
+function calculation(){
+    
+
+let caloris=Number(document.getElementById("caloris").value);
+totalcaloris=caloris+totalcaloris;
+attempt++;
+document.getElementById("totalcaloris").innerHTML="totalcaloris"+totalcaloris;
+
+document.getElementById("display").innerHTML="Goal"+totalcaloris+"/"+dailycalo;
+
+let msg="";
+let warn="";
+if(totalcaloris>=2000){
+   msg = "Goal reached! Stay mindful!";
+            } else if (totalcaloris >= 1601) {
+                msg = "Almost at your limit!";
+            } else if (totalcaloris >= 801) {
+                msg = "Good progress, keep it balanced!";
+            } else {
+                msg = "You’re off to a healthy start!";
+            }
+
+              if (attempt >= 10 && totalcaloris < dailycalo) { 
+        warn = "Be cautious of frequent snacking!"; 
+    } 
+    
+    document.getElementById("msg").innerHTML = msg; 
+    document.getElementById("warn").innerHTML = warn; 
+
+    // বাটন ক্লিকের পর ইনপুট বক্স খালি করার লাইন
+    document.getElementById("caloris").value = ""; 
+
+
+
+
+
+        }
+</script>
+
+
+</html>

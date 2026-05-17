@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <h1>password checker</h1>
+
+<input type="password" name="" id="pass" placeholder="enter password">
+
+<button onclick="checkstrength()">check strenght</button>
+<h3 id="result"></h3>
+<h3 id="attempt"></h3>
+
+<script src="script.js"></script>
+
+
+<script>
+
+    
+let attempts=0;
+function checkstrength(){
+    let score=0;
+    attempts++;
+    let a=document.getElementById("pass").value;
+
+    if(pass.length>=6){
+        score =score+ Math.floor(pass.length/2)*10;
+    }
+
+if(/[A-Z]/.test(a)){
+    score +=15;
+}
+
+if(/[a-z]/.test(a)){
+    score +=15;
+}
+
+if(/[0-9]/.test(a)){
+    score +=20;
+}
+
+if(/[!@#$%^&*]/.test(a)){
+    score +=25;
+}
+
+
+let msg="";
+if(score>=100){
+    msg="perfect"
+}
+
+else if(score>=91){
+    msg="strong"
+}
+
+else if(score>=71){
+    msg="less strong"
+}
+else if(score>=51){
+    msg="medium"
+}
+else if(score>=31){
+    msg="weak"
+}
+else {
+    msg="very week"
+}
+
+ if (attempts > 8 && score < 71) {
+        msg += "<br>Need practice!";
+        msg += "<br>Tips: Use uppercase, lowercase, number and special character.";
+    }
+
+document.getElementById("result").innerHTML="score:"+score + "<br>"+"strength:"+attempts + "<br>"+"messeg:"+msg; 
+
+}
+
+
+
+
+</script>
+
+
+
+</body>
+</html>
+
