@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    
+ct1: <input type="text" id="ct1"><br>
+ct2: <input type="text" id="ct2"><br>
+ct3: <input type="text" id="ct3"><br>
+Midterm Mark: <input type="text" id="mid"><br>
+Final Mark: <input type="text" id="final"> <br>
+
+<button onclick="calculation()">calculate total</button>
+
+<p id="bestcttwo"></p>
+<p id="midmark"></p>
+<p id="finalmark"></p>
+<p id="totalmark"></p>
+<p id="status"></p>
+
+</body>
+
+<script>
+
+    function calculation(){
+
+let ct1 = Number(document.getElementById("ct1").value);
+    let ct2 = Number(document.getElementById("ct2").value);
+    let ct3 = Number(document.getElementById("ct3").value);
+    let midterm = Number(document.getElementById("mid").value);
+    let final = Number(document.getElementById("final").value);
+
+    let ct=[ct1,ct2,ct3];
+   
+
+    let bestcount=(ct1 + ct2 + ct3) - Math.min(ct1, ct2, ct3);
+    let total=bestcount+midterm+final;
+        if (total > 54) {
+        status = "Passed";
+    } else {
+        status = "Failed";
+    }
+    document.getElementById("bestcttwo").innerHTML = "Best two CT's total: " + bestcount;
+    document.getElementById("midmark").innerHTML = "Midterm marks: " + midterm;
+    document.getElementById("finalmark").innerHTML = "Final marks: " + final;
+    document.getElementById("totalmark").innerHTML = "Total Marks = " + total;
+    document.getElementById("status").innerHTML = "Status: " + status;
+    }
+
+</script>
+
+
+</html>
